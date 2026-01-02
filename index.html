@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  
+  <!-- PWA & Mobile Standalone Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="슬림로그핏">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#010409">
+  <link rel="manifest" href="/manifest.json">
+  
+  <!-- 주황색 그라데이션 테마 아이콘 설정 -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 100 100' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23f97316'/%3E%3Cstop offset='100%25' stop-color='%23dc2626'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='25' fill='url(%23bg)'/%3E%3Crect x='28' y='12' width='44' height='16' rx='8' fill='black' fill-opacity='0.8'/%3E%3Ccircle cx='38' cy='20' r='3' fill='%23444'/%3E%3Ccircle cx='62' cy='20' r='3' fill='%23444'/%3E%3Cpath d='M25 55 L40 65 L55 45 L75 75' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 100 100' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23f97316'/%3E%3Cstop offset='100%25' stop-color='%23dc2626'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='25' fill='url(%23bg)'/%3E%3Crect x='28' y='12' width='44' height='16' rx='8' fill='black' fill-opacity='0.8'/%3E%3Ccircle cx='38' cy='20' r='3' fill='%23444'/%3E%3Ccircle cx='62' cy='20' r='3' fill='%23444'/%3E%3Cpath d='M25 55 L40 65 L55 45 L75 75' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <title>슬림로그핏</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
+      background-color: #010409;
+      color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+    
+    #splash-wrapper {
+      position: fixed;
+      inset: 0;
+      background: #010409;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s;
+    }
+    #splash-wrapper.fade-out {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* 배경 오로라 글로우 효과 */
+    .splash-bg-glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(40px);
+      animation: splashGlowMove 4s ease-in-out infinite;
+      z-index: 1;
+    }
+    @keyframes splashGlowMove {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.3); opacity: 0.8; }
+    }
+    
+    .splash-logo-container {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      margin-bottom: 32px;
+      z-index: 2;
+      animation: splashFloat 4s ease-in-out infinite;
+    }
+    @keyframes splashFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    .shimmer-mask {
+      position: absolute;
+      inset: 0;
+      border-radius: 35px;
+      overflow: hidden;
+    }
+    .shimmer-line {
+      position: absolute;
+      top: -100%;
+      left: -100%;
+      width: 300%;
+      height: 300%;
+      background: linear-gradient(135deg, transparent 40%, rgba(255, 255, 255, 0.4) 50%, transparent 60%);
+      animation: shimmerRun 2.5s infinite ease-in-out;
+    }
+    @keyframes shimmerRun {
+      0% { transform: translate(-30%, -30%); }
+      100% { transform: translate(30%, 30%); }
+    }
+
+    .splash-text {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 0.35em;
+      display: flex;
+      gap: 2px;
+      z-index: 2;
+    }
+    .splash-char {
+      opacity: 0;
+      transform: scale(0.5) translateY(20px);
+      filter: blur(10px);
+      animation: charWaveIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      color: #f1f5f9;
+    }
+    @keyframes charWaveIn {
+      to { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+    }
+    .splash-char:nth-child(6) { color: #f97316 !important; text-shadow: 0 0 10px rgba(249, 115, 22, 0.4); }
+
+    /* 슬로건 스타일 및 애니메이션 */
+    .splash-slogan {
+      font-size: 15px;
+      font-weight: 400; /* 레귤러체 */
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 14px;
+      opacity: 0;
+      transform: translateY(8px);
+      z-index: 2;
+      animation: sloganIn 1s forwards ease-out 1.2s; /* 텍스트 애니메이션 후 등장 */
+      letter-spacing: -0.01em;
+    }
+    @keyframes sloganIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .splash-loader-wrapper {
+      margin-top: 56px;
+      width: 180px;
+      position: relative;
+      z-index: 2;
+    }
+    .splash-loader {
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+    .splash-progress {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #f97316, #fbbf24, #10b981);
+      animation: splashProgress 2.8s forwards cubic-bezier(0.65, 0, 0.35, 1);
+      position: relative;
+    }
+    .splash-progress::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: -2px;
+      bottom: -2px;
+      width: 10px;
+      background: #fff;
+      filter: blur(4px);
+      box-shadow: 0 0 10px #fff;
+    }
+
+    @keyframes splashProgress {
+      0% { width: 0%; }
+      30% { width: 20%; }
+      60% { width: 75%; }
+      100% { width: 100%; }
+    }
+
+    .glass {
+      background: rgba(13, 17, 23, 0.75);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 0px; }
+    
+    .animate-in {
+      animation: animateIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    @keyframes animateIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .animate-in-zoom {
+      animation: animateInZoom 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes animateInZoom {
+      from { opacity: 0; transform: scale(0.5); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .logo-char {
+      display: inline-block;
+      opacity: 0;
+      animation: logoCharIn 0.5s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes logoCharIn {
+      from { opacity: 0; transform: translateY(-20px) scale(0.5); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "react": "https://esm.sh/react@^19.2.3",
+      "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+      "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+      "react/": "https://esm.sh/react@^19.2.3/",
+      "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+      "react-markdown": "https://esm.sh/react-markdown@^10.1.0",
+      "path": "https://esm.sh/path@^0.12.7",
+      "vite": "https://esm.sh/vite@^7.3.0",
+      "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+      "url": "https://esm.sh/url@^0.11.4"
+    }
+  }
+  </script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="overflow-hidden">
+  <div id="splash-wrapper">
+    <div class="splash-bg-glow"></div>
+    
+    <div class="splash-logo-container">
+      <div class="shimmer-mask">
+        <div class="shimmer-line"></div>
+      </div>
+      
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="splashIconBg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f97316" />
+            <stop offset="100%" stop-color="#dc2626" />
+          </linearGradient>
+          <filter id="displayGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="1" />
+          </filter>
+        </defs>
+        <rect width="100" height="100" rx="25" fill="url(#splashIconBg)" />
+        <rect x="28" y="12" width="44" height="16" rx="8" fill="black" fill-opacity="0.85" />
+        <g filter="url(#displayGlow)">
+          <circle cx="38" cy="20" r="3" fill="#ff4d00">
+            <animate attributeName="opacity" values="0.2;1;0.2" dur="1s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="62" cy="20" r="3" fill="#ff4d00">
+            <animate attributeName="opacity" values="1;0.2;1" dur="1s" repeatCount="indefinite" />
+          </circle>
+        </g>
+        <path d="M25 55 L40 65 L55 45 L75 75" stroke="white" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+
+    <div class="splash-text">
+      <span class="splash-char" style="animation-delay: 0.1s">S</span>
+      <span class="splash-char" style="animation-delay: 0.2s">L</span>
+      <span class="splash-char" style="animation-delay: 0.3s">I</span>
+      <span class="splash-char" style="animation-delay: 0.4s">M</span>
+      <span class="splash-char" style="animation-delay: 0.5s">L</span>
+      <span class="splash-char" style="animation-delay: 0.6s">o</span>
+      <span class="splash-char" style="animation-delay: 0.7s">G</span>
+      <span class="splash-char" style="animation-delay: 0.8s">F</span>
+      <span class="splash-char" style="animation-delay: 0.9s">I</span>
+      <span class="splash-char" style="animation-delay: 1.0s">T</span>
+    </div>
+
+    <!-- 추가된 슬로건 -->
+    <div class="splash-slogan">AI코치와 함께 하는 즐거운 다이어트</div>
+
+    <div class="splash-loader-wrapper">
+      <div class="splash-loader">
+        <div class="splash-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

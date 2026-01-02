@@ -1,0 +1,8 @@
+{
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ],
+  "name": "SlimLogFit",
+  "description": "스마트한 다이어트 도우미"
+}
